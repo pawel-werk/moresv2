@@ -36,7 +36,7 @@ export const HomePage: React.FC = () => {
           {
             "@type": "Question",
             "name": "Czy realizujecie zlecenia nietypowe według projektu?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Tak, nasza wycinarnia i lakiernia pozwalają nam realizować zamówienia poza standardowymi wymiarami." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Tak, nasz nesting i lakiernia pozwalają nam realizować zamówienia poza standardowymi wymiarami." }
           }
         ]
       }
