@@ -244,12 +244,12 @@ const TopHandleDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) =>
 
   // ============ WYMIARY DO STROJENIA ============
   const THICK = 100;      // grubość frontu
-  const LEN = 1100;        // długość frontu w głąb kadru
+  const LEN = 1100;       // długość frontu w głąb kadru
   const BOT = 1250;       // wysokość frontu
   const NOTCH_RATIO = 0.68; // szerokość wycięcia / grubość frontu
   const ANGLE_DEG = 38.7; // kąt perspektywy
-  const SCALE = 0.25;      // powiększenie całego detalu w kadrze
-  const TOP_SCREEN = 140; // pozycja górnej krawędzi na ekranie
+  const SCALE = 0.25;     // powiększenie całego detalu w kadrze
+  const TOP_SCREEN = 168; // pozycja górnej krawędzi na ekranie (z zapasem pod pigułkę)
   const ROUND = 1.2;      // zaokrąglenie narożników
   
   const NOTCH_DEPTH = 1.14;  // głębokość łuku
@@ -381,7 +381,7 @@ const HiddenHandleDetail: React.FC<{ variant: MaterialVariant }> = ({ variant })
   const NOTCH_RATIO = 0.68;
   const ANGLE_DEG = 38.7;
   const SCALE = 0.25;
-  const TOP_SCREEN = 140;
+  const TOP_SCREEN = 168; // z zapasem pod pigułkę
   const ROUND = 1.2;
   const NOTCH_DEPTH = 1.14;
   const NOTCH_LIFT = 0.67;
@@ -513,9 +513,9 @@ const HalfRoundDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) =>
   const RAD = FLUTE / 2;
   const HEIGHT = 320;  // wysokość frontu (i tak ucinana przez kadr)
 
-  // Pozycja w kadrze (viewBox 400x400)
+  // Pozycja w kadrze (viewBox 400x400) - z zapasem pod pigułkę
   const AX = 105;
-  const AY = 262;
+  const AY = 292;
 
   // --- Perspektywa: głębia = wektor (600, -480) ---
   const DX = 600;
@@ -746,46 +746,43 @@ export const CatalogPage: React.FC = () => {
                     </FrontBacking>
 
                     {/* Lupa powiększająca osadzona w bezpiecznym obszarze */}
-                    <div className="absolute -top-10 -right-10 sm:-top-12 sm:-right-12 md:-top-14 md:-right-14 w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 lg:w-52 lg:h-52 z-20 pointer-events-none">
-                      <div className="w-full h-full rounded-full border-[4px] md:border-[6px] border-line-dark shadow-2xl overflow-hidden bg-surface flex items-center justify-center relative">
-                        {selectedFront.detailGraphic ? (
-                          <>
-                            {selectedFront.detailGraphic === 'half-round' && (
-                              <HalfRoundDetail key={activeVariant} variant={activeVariant} />
-                            )}
-                            {selectedFront.detailGraphic === 'hidden-handle' && (
-                              <HiddenHandleDetail key={activeVariant} variant={activeVariant} />
-                            )}
-                            {selectedFront.detailGraphic === 'top-handle' && (
-                              <TopHandleDetail key={activeVariant} variant={activeVariant} />
-                            )}
-                          </>
-                        ) : (
-                          <div className="absolute inset-0">
-                            <div
-                              className="absolute left-1/2 top-1/2 w-[170px] sm:w-[200px] md:w-[220px] lg:w-[260px] aspect-[3/4] rounded-sm"
-                              style={{
-                                transformOrigin: `${selectedFront.zoomX ?? 125}% ${selectedFront.zoomY ?? -25}%`,
-                                transform: `translate(${-(selectedFront.zoomX ?? 125)}%, ${-(selectedFront.zoomY ?? -25)}%) scale(${selectedFront.zoomScale ?? 2.8})`
-                              }}
-                            >
-                              <FrontBacking profile={selectedFront.profile}>
-                                <MaterialPanel
-                                  variant={activeVariant}
-                                  profile={selectedFront.profile}
-                                  className="w-full h-full"
-                                />
-                              </FrontBacking>
+                    <div className="absolute -top-10 -right-10 sm:-top-12 sm:-right-12 md:-top-14 md:-right-14 w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 lg:w-52 lg:h-52 rounded-full border-[4px] md:border-[6px] border-line-dark shadow-2xl overflow-hidden z-20 pointer-events-none bg-surface flex items-center justify-center">
+                      {selectedFront.detailGraphic ? (
+                        <>
+                          {selectedFront.detailGraphic === 'half-round' && (
+                            <HalfRoundDetail key={activeVariant} variant={activeVariant} />
+                          )}
+                          {selectedFront.detailGraphic === 'hidden-handle' && (
+                            <HiddenHandleDetail key={activeVariant} variant={activeVariant} />
+                          )}
+                          {selectedFront.detailGraphic === 'top-handle' && (
+                            <TopHandleDetail key={activeVariant} variant={activeVariant} />
+                          )}
+                          {selectedFront.detailLabel && (
+                            <div className="absolute left-1/2 -translate-x-1/2 top-2.5 sm:top-3.5 md:top-4 bg-night/80 backdrop-blur-sm rounded-full px-2 md:px-3 py-0.5 z-10">
+                              <span className="text-[6.5px] sm:text-[8px] md:text-[9px] uppercase tracking-wider font-semibold text-ivory whitespace-nowrap block">
+                                {selectedFront.detailLabel}
+                              </span>
                             </div>
+                          )}
+                        </>
+                      ) : (
+                        <div className="absolute inset-0">
+                          <div
+                            className="absolute left-1/2 top-1/2 w-[170px] sm:w-[200px] md:w-[220px] lg:w-[260px] aspect-[3/4] rounded-sm"
+                            style={{
+                              transformOrigin: `${selectedFront.zoomX ?? 125}% ${selectedFront.zoomY ?? -25}%`,
+                              transform: `translate(${-(selectedFront.zoomX ?? 125)}%, ${-(selectedFront.zoomY ?? -25)}%) scale(${selectedFront.zoomScale ?? 2.8})`
+                            }}
+                          >
+                            <FrontBacking profile={selectedFront.profile}>
+                              <MaterialPanel
+                                variant={activeVariant}
+                                profile={selectedFront.profile}
+                                className="w-full h-full"
+                              />
+                            </FrontBacking>
                           </div>
-                        )}
-                      </div>
-
-                      {selectedFront.detailGraphic && selectedFront.detailLabel && (
-                        <div className="absolute left-1/2 -translate-x-1/2 -top-2.5 sm:-top-3 bg-night/90 border border-line-dark backdrop-blur-sm rounded-full px-2.5 md:px-3 py-0.5 z-30 shadow-md">
-                          <span className="text-[7px] sm:text-[8px] md:text-[9px] uppercase tracking-wider font-semibold text-ivory whitespace-nowrap block">
-                            {selectedFront.detailLabel}
-                          </span>
                         </div>
                       )}
                     </div>
