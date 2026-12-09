@@ -746,25 +746,49 @@ export const CatalogPage: React.FC = () => {
                     </FrontBacking>
 
                     {/* Lupa powiększająca osadzona w bezpiecznym obszarze */}
-                    <div className="absolute -top-10 -right-10 sm:-top-12 sm:-right-12 md:-top-14 md:-right-14 w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 lg:w-52 lg:h-52 rounded-full border-[4px] md:border-[6px] border-line-dark shadow-2xl overflow-hidden z-20 pointer-events-none bg-surface flex items-center justify-center">
-                      {selectedFront.detailGraphic ? (
-                        <>
-                          {selectedFront.detailGraphic === 'half-round' && (
-                            <HalfRoundDetail key={activeVariant} variant={activeVariant} />
-                          )}
-                          {selectedFront.detailGraphic === 'hidden-handle' && (
-                            <HiddenHandleDetail key={activeVariant} variant={activeVariant} />
-                          )}
-                          {selectedFront.detailGraphic === 'top-handle' && (
-                            <TopHandleDetail key={activeVariant} variant={activeVariant} />
-                          )}
-                          {selectedFront.detailLabel && (
-                            <div className="absolute left-1/2 -translate-x-1/2 top-3 sm:top-4 md:top-5 bg-night/70 backdrop-blur-sm rounded-full px-2 md:px-3 py-0.5 z-10">
-                              <span className="text-[7px] sm:text-[8px] md:text-[9px] uppercase tracking-wider font-semibold text-ivory whitespace-nowrap">
-                                {selectedFront.detailLabel}
-                              </span>
+                    <div className="absolute -top-10 -right-10 sm:-top-12 sm:-right-12 md:-top-14 md:-right-14 w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 lg:w-52 lg:h-52 z-20 pointer-events-none">
+                      <div className="w-full h-full rounded-full border-[4px] md:border-[6px] border-line-dark shadow-2xl overflow-hidden bg-surface flex items-center justify-center relative">
+                        {selectedFront.detailGraphic ? (
+                          <>
+                            {selectedFront.detailGraphic === 'half-round' && (
+                              <HalfRoundDetail key={activeVariant} variant={activeVariant} />
+                            )}
+                            {selectedFront.detailGraphic === 'hidden-handle' && (
+                              <HiddenHandleDetail key={activeVariant} variant={activeVariant} />
+                            )}
+                            {selectedFront.detailGraphic === 'top-handle' && (
+                              <TopHandleDetail key={activeVariant} variant={activeVariant} />
+                            )}
+                          </>
+                        ) : (
+                          <div className="absolute inset-0">
+                            <div
+                              className="absolute left-1/2 top-1/2 w-[170px] sm:w-[200px] md:w-[220px] lg:w-[260px] aspect-[3/4] rounded-sm"
+                              style={{
+                                transformOrigin: `${selectedFront.zoomX ?? 125}% ${selectedFront.zoomY ?? -25}%`,
+                                transform: `translate(${-(selectedFront.zoomX ?? 125)}%, ${-(selectedFront.zoomY ?? -25)}%) scale(${selectedFront.zoomScale ?? 2.8})`
+                              }}
+                            >
+                              <FrontBacking profile={selectedFront.profile}>
+                                <MaterialPanel
+                                  variant={activeVariant}
+                                  profile={selectedFront.profile}
+                                  className="w-full h-full"
+                                />
+                              </FrontBacking>
                             </div>
-                          )}
+                          </div>
+                        )}
+                      </div>
+
+                      {selectedFront.detailGraphic && selectedFront.detailLabel && (
+                        <div className="absolute left-1/2 -translate-x-1/2 -top-2.5 sm:-top-3 bg-night/90 border border-line-dark backdrop-blur-sm rounded-full px-2.5 md:px-3 py-0.5 z-30 shadow-md">
+                          <span className="text-[7px] sm:text-[8px] md:text-[9px] uppercase tracking-wider font-semibold text-ivory whitespace-nowrap block">
+                            {selectedFront.detailLabel}
+                          </span>
+                        </div>
+                      )}
+                    </div>
                         </>
                       ) : (
                         <div className="absolute inset-0">
