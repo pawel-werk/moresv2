@@ -3,14 +3,82 @@ import { MenuIcon, XIcon } from './Icons';
 import { Logo, LogoFallback } from './Logo';
 import { scrollToSection } from '../utils/scrollToSection';
 
+const links = [
+  { name: 'Oferta', href: '#oferta' },
+  { name: 'Produkcja', href: '#produkcja' },
+  { name: 'Realizacje', href: '#realizacje' },
+  { name: 'Katalog', href: '#/katalog' },
+  { name: 'Usługi CNC', href: '#/cnc' },
+  { name: 'Kontakt', href: '#kontakt' },
+];
+
+// Mapowanie ID sekcji na stronie głównej do linków w navbarze
+const sectionMap: { id: string; href: string }[] = [
+  { id: 'oferta', href: '#oferta' },
+  { id: 'produkcja', href: '#produkcja' },
+  { id: 'realizacje', href: '#realizacje' },
+  { id: 'catalog-teaser', href: '#/katalog' },
+  { id: 'katalog', href: '#/katalog' },
+  { id: 'catalog', href: '#/katalog' },
+  { id: 'kontakt', href: '#kontakt' },
+];
+
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>('');
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const updateActiveState = () => {
+      setIsScrolled(window.scrollY > 20);
+
+      const currentHash = window.location.hash;
+
+      // 1. Sprawdź czy jesteśmy na podstronie (#/katalog, #/cnc)
+      if (currentHash.startsWith('#/katalog')) {
+        setActiveHref('#/katalog');
+        return;
+      }
+      if (currentHash.startsWith('#/cnc')) {
+        setActiveHref('#/cnc');
+        return;
+      }
+
+      // 2. Jeśli jesteśmy na stronie głównej, sprawdź aktualną sekcję (Scroll Spy)
+      const isAtBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (isAtBottom && document.getElementById('kontakt')) {
+        setActiveHref('#kontakt');
+        return;
+      }
+
+      // Offset uwzględniający wysokość sticky navbara + zapas
+      const scrollOffset = 160;
+      let currentSection = '';
+      let closestTop = -Infinity;
+
+      for (const { id, href } of sectionMap) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= scrollOffset && rect.top > closestTop) {
+            closestTop = rect.top;
+            currentSection = href;
+          }
+        }
+      }
+
+      setActiveHref(currentSection);
+    };
+
+    updateActiveState();
+    window.addEventListener('scroll', updateActiveState, { passive: true });
+    window.addEventListener('hashchange', updateActiveState);
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveState);
+      window.removeEventListener('hashchange', updateActiveState);
+    };
   }, []);
 
   useEffect(() => {
@@ -26,28 +94,20 @@ export const Navbar: React.FC = () => {
     };
   }, [isOpen]);
 
-  const links = [
-    { name: 'Oferta', href: '#oferta' },
-    { name: 'Produkcja', href: '#produkcja' },
-    { name: 'Realizacje', href: '#realizacje' },
-    { name: 'Katalog', href: '#/katalog' },
-    { name: 'Usługi CNC', href: '#/cnc' },
-    { name: 'Kontakt', href: '#kontakt' },
-  ];
-
   // Obsługa kliknięcia w logo
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const currentHash = window.location.hash;
-    // Jeśli jesteśmy już na stronie głównej, przewijamy płynnie do góry
     if (currentHash === '' || currentHash === '#' || currentHash === '#/') {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      setActiveHref('');
     }
-    // Jeśli jesteśmy w podstronie, pozwalamy na domyślną zmianę URL (co cofnie nas do głównej)
     setIsOpen(false);
   };
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setActiveHref(href);
+
     if (href.startsWith('#/')) {
       setIsOpen(false);
       return;
@@ -80,17 +140,29 @@ export const Navbar: React.FC = () => {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex gap-8 items-center">
-          {links.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href} 
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="text-[15px] font-normal text-ivory/70 hover:text-ivory transition-colors relative group py-1 cursor-pointer"
-            >
-              {link.name}
-              <span className="absolute left-0 bottom-0 w-full h-[1px] bg-copper opacity-0 translate-y-1.5 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"></span>
-            </a>
-          ))}
+          {links.map((link) => {
+            const isActive = activeHref === link.href;
+            return (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                onClick={(e) => handleNavClick(e, link.href)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`text-[15px] font-normal transition-colors relative group py-1 cursor-pointer ${
+                  isActive ? 'text-ivory' : 'text-ivory/70 hover:text-ivory'
+                }`}
+              >
+                {link.name}
+                <span 
+                  className={`absolute left-0 bottom-0 w-full h-[1px] bg-copper transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    isActive 
+                      ? 'opacity-100 translate-y-0' 
+                      : 'opacity-0 translate-y-1.5 group-hover:translate-y-0 group-hover:opacity-100'
+                  }`}
+                ></span>
+              </a>
+            );
+          })}
           <a 
             href="#kontakt" 
             onClick={(e) => handleNavClick(e, '#kontakt')}
@@ -122,17 +194,31 @@ export const Navbar: React.FC = () => {
             <XIcon className="w-8 h-8" aria-hidden="true" />
           </button>
           <div className="flex flex-col gap-6 mt-12 font-sans">
-            <a href="#/" onClick={handleLogoClick} className="text-2xl text-ivory font-light hover:text-copper transition-colors">Strona główna</a>
-            {links.map((link) => (
-              <a 
-                key={link.name} 
-                href={link.href} 
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="text-2xl text-ivory/70 font-light hover:text-copper transition-colors cursor-pointer"
-              >
-                {link.name}
-              </a>
-            ))}
+            <a 
+              href="#/" 
+              onClick={handleLogoClick} 
+              className={`text-2xl font-light transition-colors ${
+                activeHref === '' ? 'text-copper' : 'text-ivory hover:text-copper'
+              }`}
+            >
+              Strona główna
+            </a>
+            {links.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <a 
+                  key={link.name} 
+                  href={link.href} 
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`text-2xl font-light transition-colors cursor-pointer ${
+                    isActive ? 'text-copper' : 'text-ivory/70 hover:text-copper'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
             <a 
               href="#kontakt" 
               onClick={(e) => handleNavClick(e, '#kontakt')}

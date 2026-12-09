@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Reveal } from './Reveal';
 import { ArrowRight } from './Icons';
 import { companyData } from '../data/content';
@@ -8,23 +8,50 @@ interface ContactProps {
 }
 
 export const Contact: React.FC<ContactProps> = ({ hideFileDownload = false }) => {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    const name = fd.get('name') as string;
-    const phone = fd.get('phone') as string;
-    const msg = fd.get('message') as string;
-    
-    const subject = encodeURIComponent('Zapytanie ze strony internetowej');
-    
-    // Dodatkowy dopisek w treści maila, jeśli formularz udostępnia pobieranie pliku
-    const extraMsg = !hideFileDownload 
-      ? '\n\n[Jeśli posiadasz wypełniony formularz z pliku Excel, pamiętaj o dodaniu go jako załącznik do tej wiadomości]' 
-      : '';
-      
-    const body = encodeURIComponent(`Imię/Firma: ${name}\nTelefon: ${phone}\n\n${msg}${extraMsg}`);
-    
-    window.location.href = `mailto:${companyData.email}?subject=${subject}&body=${body}`;
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+
+    setStatus('submitting');
+    setErrorMsg('');
+
+    try {
+      const response = await fetch('/send.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: String(fd.get('name') ?? ''),
+          phone: String(fd.get('phone') ?? ''),
+          message: String(fd.get('message') ?? ''),
+          website: String(fd.get('website') ?? ''),
+        }),
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result?.ok) {
+        throw new Error(
+          result?.error || 'Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na info@mores.pl.'
+        );
+      }
+
+      setStatus('success');
+      form.reset();
+    } catch (err) {
+      setStatus('error');
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : 'Wystąpił błąd połączenia. Spróbuj ponownie lub napisz bezpośrednio na info@mores.pl.'
+      );
+    }
   };
 
   return (
@@ -135,8 +162,8 @@ export const Contact: React.FC<ContactProps> = ({ hideFileDownload = false }) =>
                       Aby przyśpieszyć wycenę, zachęcamy do pobrania formularza w pliku Excel. Wypełnij go, dołącz jako załącznik do wiadomości e-mail i wyślij go do nas (na adres <span className="text-copper font-medium">info@mores.pl</span>).
                     </p>
                     <a 
-                      href="/formularz_zamowienia.xlsx" 
-                      download="formularz.xlsx"
+                      href="/formularz.xlsx" 
+                      download="Mores_Formularz_Zamowienia.xlsx"
                       className="inline-flex items-center gap-2 text-[13px] font-medium text-copper hover:text-gold transition-colors w-fit"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -149,6 +176,16 @@ export const Contact: React.FC<ContactProps> = ({ hideFileDownload = false }) =>
               </div>
               
               <form onSubmit={handleSubmit} className="flex flex-col flex-1">
+                {/* Ukryte pole honeypot anty-spam */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
                 <div className="space-y-8 flex-1">
                   
                   <div className="flex flex-col">
@@ -160,7 +197,8 @@ export const Contact: React.FC<ContactProps> = ({ hideFileDownload = false }) =>
                       id="name" 
                       name="name" 
                       type="text" 
-                      className="w-full bg-transparent border-0 border-b border-ivory/20 px-0 py-2 text-ivory focus:ring-0 focus:outline-none focus:border-copper transition-colors font-light" 
+                      disabled={status === 'submitting'}
+                      className="w-full bg-transparent border-0 border-b border-ivory/20 px-0 py-2 text-ivory focus:ring-0 focus:outline-none focus:border-copper transition-colors font-light disabled:opacity-50" 
                     />
                   </div>
                   
@@ -173,7 +211,8 @@ export const Contact: React.FC<ContactProps> = ({ hideFileDownload = false }) =>
                       id="phone" 
                       name="phone" 
                       type="tel" 
-                      className="w-full bg-transparent border-0 border-b border-ivory/20 px-0 py-2 text-ivory focus:ring-0 focus:outline-none focus:border-copper transition-colors font-light" 
+                      disabled={status === 'submitting'}
+                      className="w-full bg-transparent border-0 border-b border-ivory/20 px-0 py-2 text-ivory focus:ring-0 focus:outline-none focus:border-copper transition-colors font-light disabled:opacity-50" 
                     />
                   </div>
                   
@@ -186,29 +225,44 @@ export const Contact: React.FC<ContactProps> = ({ hideFileDownload = false }) =>
                       id="message" 
                       name="message" 
                       rows={5} 
-                      className="w-full bg-transparent border-0 border-b border-ivory/20 px-0 py-2 text-ivory focus:ring-0 focus:outline-none focus:border-copper transition-colors font-light resize-none"
+                      disabled={status === 'submitting'}
+                      className="w-full bg-transparent border-0 border-b border-ivory/20 px-0 py-2 text-ivory focus:ring-0 focus:outline-none focus:border-copper transition-colors font-light resize-none disabled:opacity-50"
                     ></textarea>
                   </div>
                   
                 </div>
                 
-                <div className="mt-10 mb-12 flex items-start gap-4">
+                <div className="mt-10 mb-8 flex items-start gap-4">
                   <input 
                     required 
                     id="rodo" 
                     type="checkbox" 
+                    disabled={status === 'submitting'}
                     className="mt-1 w-4 h-4 text-copper bg-surface-2 border-ivory/20 rounded-sm focus:ring-copper focus:ring-offset-surface cursor-pointer outline-none transition-colors" 
                   />
                   <label htmlFor="rodo" className="text-xs text-ivory/60 font-light leading-relaxed cursor-pointer">
                     Wyrażam zgodę na przetwarzanie danych w celu obsługi zapytania. *
                   </label>
                 </div>
+
+                {status === 'success' && (
+                  <div role="status" className="mb-6 p-4 rounded-sm border border-copper/40 bg-copper/10 text-ivory text-sm font-light">
+                    Dziękujemy! Wiadomość została wysłana. Odezwiemy się najszybciej jak to możliwe.
+                  </div>
+                )}
+
+                {status === 'error' && (
+                  <div role="alert" className="mb-6 p-4 rounded-sm border border-red-500/40 bg-red-500/10 text-red-200 text-sm font-light">
+                    {errorMsg}
+                  </div>
+                )}
                 
                 <button 
                   type="submit" 
-                  className="w-full bg-[linear-gradient(135deg,var(--color-copper),var(--color-gold))] text-night text-[15px] font-medium py-4 hover:brightness-110 transition-all mt-auto rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-copper focus-visible:ring-offset-surface shadow-[0_0_20px_rgba(184,107,62,0.15)] hover:shadow-[0_0_30px_rgba(184,107,62,0.25)]"
+                  disabled={status === 'submitting'}
+                  className="w-full bg-[linear-gradient(135deg,var(--color-copper),var(--color-gold))] text-night text-[15px] font-medium py-4 hover:brightness-110 transition-all mt-auto rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-copper focus-visible:ring-offset-surface shadow-[0_0_20px_rgba(184,107,62,0.15)] hover:shadow-[0_0_30px_rgba(184,107,62,0.25)] disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  Wyślij wiadomość
+                  {status === 'submitting' ? 'Wysyłanie...' : 'Wyślij wiadomość'}
                 </button>
               </form>
             </div>

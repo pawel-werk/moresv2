@@ -24,7 +24,7 @@ export const galleryData: GalleryItem[] = [
     details: [
       { label: 'Fronty', value: 'Płaskie fornir / Lakier mat' },
       { label: 'Wykończenie', value: 'Orzech amerykański / Biel' },
-      { label: 'Detale', value: 'Pionowe uchwyty listwowe' }
+      { label: 'Detale', value: 'Pionowe uchwyty relingowe' }
     ]
   },
   {
@@ -32,13 +32,13 @@ export const galleryData: GalleryItem[] = [
     category: 'nietypowe',
     title: 'Finezja formy',
     subtitle: 'Otwarta przestrzeń',
-    description: 'Kuchnia / Lamele',
+    description: 'Kuchnia / Fornir',
     longDesc: 'Nietypowa zabudowa kuchenna, której głównym elementem jest zaokrąglony półwysep połączony ze stołem jadalnianym. Fronty wysokie wykończone pionowymi podziałami nadają lekkości, a zaokrąglone krawędzie mebli wprowadzają organiczny charakter.',
     image: '/realizacje/kuchnia2.webp',
     details: [
       { label: 'Zabudowa', value: 'Gięte elementy fornirowane' },
       { label: 'Wyspa', value: 'Zintegrowana ze stołem' },
-      { label: 'Detale', value: 'Brak widocznych uchwytów' }
+      { label: 'Detale', value: 'Ukryte systemy uchwytowe' }
     ]
   },
   {
@@ -50,9 +50,9 @@ export const galleryData: GalleryItem[] = [
     longDesc: 'Eksponujący regał z podświetlanymi plecami, stworzony z myślą o ekspozycji trunków. Ciemna, matowa obudowa i gładkie fronty szafek dolnych stanowią doskonałą ramę dla podświetlonego kamienia (lub imitacji).',
     image: '/realizacje/regal.webp',
     details: [
-      { label: 'Fronty', value: 'Gładkie, lakierowane' },
+      { label: 'Fronty', value: 'Gładkie, laminat' },
       { label: 'Elementy', value: 'Półki otwarte' },
-      { label: 'Detale', value: 'Podświetlenie LED pleców' }
+      { label: 'Detale', value: 'Podświetlany kwarcyt Cristallo' }
     ]
   },
   {

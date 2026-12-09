@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MaterialPanel, MaterialVariant, ProfileType } from './MaterialPanel';
 
-// Zaktualizowane mapowanie z podziałem na kod i opis dla dwuliniowych etykiet
+// Zaktualizowane mapowanie z podziałem na nazwę i opis dla dwuliniowych etykiet
 const LABELS_DATA = {
-  lithos: { code: "F-15", desc: "Ryflowany / Półwałek" },
-  bazalt: { code: "F-8", desc: "Ramowy / Shaker" },
-  magma: { code: "F-14", desc: "Ryflowany / Wklęsłe frezy" },
+  lithos: { code: "Vela", desc: "Ryflowany / Półwałek" },
+  bazalt: { code: "Vero", desc: "Ramowy / Shaker" },
+  magma: { code: "Marea", desc: "Ryflowany / Wklęsłe frezy" },
 };
 
 interface Panel3DProps {

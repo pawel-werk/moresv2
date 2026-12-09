@@ -4,7 +4,7 @@ import { Logo } from './Logo';
 
 export const CatalogTeaser: React.FC = () => {
   return (
-    <section id="katalog-teaser" className="py-16 md:py-24 bg-night text-ivory overflow-hidden hairline-dark-b" aria-labelledby="catalog-teaser-title">
+    <section id="catalog-teaser" className="py-16 md:py-24 bg-night text-ivory overflow-hidden hairline-dark-b" aria-labelledby="catalog-teaser-title">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-16 items-center">
           

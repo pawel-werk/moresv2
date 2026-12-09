@@ -5,7 +5,7 @@ import { FrontIcon, PaintIcon, CutIcon, CustomIcon, LayersIcon, TruckIcon } from
 const services = [
   { 
     title: "Fronty meblowe", 
-    desc: "Szeroki wybór wykończeń. Tworzymy fronty frezowane, gładkie, MDF, akrylowe, fornirowane – zgodnie z aktualnymi trendami.",
+    desc: "Szeroki wybór wykończeń. Tworzymy fronty frezowane, gładkie, MDF, akrylowe, fornirowane - zgodnie z aktualnymi trendami.",
     icon: FrontIcon
   },
   { 

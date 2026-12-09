@@ -1,9 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Reveal } from './Reveal';
+import { XIcon } from './Icons';
 import { companyData } from '../data/content';
 import { scrollToSection } from '../utils/scrollToSection';
 
-const machines = [
+type MachineItem = {
+  name: string;
+  image: string;
+};
+
+const machines: MachineItem[] = [
   { name: "Centrum obróbcze", image: "/park-maszynowy/cnc2.webp" },
   { name: "Okleiniarka", image: "/park-maszynowy/okeiniarka.webp" },
   { name: "Prasa", image: "/park-maszynowy/prasa.webp" },
@@ -64,10 +70,28 @@ const workSteps = [
 ];
 
 export const CncPage: React.FC = () => {
+  const [selectedImage, setSelectedImage] = useState<MachineItem | null>(null);
+
   useEffect(() => {
     document.title = "Usługi CNC | mores";
     window.scrollTo(0, 0);
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && selectedImage) setSelectedImage(null);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    if (selectedImage) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selectedImage]);
 
   const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -76,6 +100,41 @@ export const CncPage: React.FC = () => {
 
   return (
     <div className="pt-24 md:pt-32 pb-16 md:pb-24 bg-night min-h-screen">
+      
+      {/* LIGHTBOX POWIĘKSZENIA ZDJĘCIA */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-night/95 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={() => setSelectedImage(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Podgląd zdjęcia: ${selectedImage.name}`}
+        >
+          <button
+            type="button"
+            onClick={() => setSelectedImage(null)}
+            className="fixed top-4 right-4 md:top-8 md:right-8 p-2.5 text-ivory hover:text-copper transition-colors z-50 bg-surface-2 backdrop-blur-md rounded-full border border-line-dark outline-none focus-visible:ring-2 focus-visible:ring-copper shadow-lg cursor-pointer"
+            aria-label="Zamknij podgląd"
+          >
+            <XIcon className="w-6 h-6 md:w-8 md:h-8" aria-hidden="true" />
+          </button>
+
+          <div
+            className="relative max-w-5xl w-full flex flex-col items-center animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={selectedImage.image}
+              alt={selectedImage.name}
+              className="max-h-[82dvh] w-auto max-w-full object-contain rounded-sm border border-line-dark shadow-2xl"
+            />
+            <p className="mt-4 text-sm md:text-base text-ivory/90 font-medium tracking-wide">
+              {selectedImage.name}
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* HERO SECTION */}
@@ -95,7 +154,7 @@ export const CncPage: React.FC = () => {
             </Reveal>
             <Reveal delay={100}>
               <p className="text-lg md:text-xl text-ivory/70 font-light leading-relaxed mb-10 max-w-lg">
-                Od prototypu po krótkie serie produkcyjne – precyzyjnie, bez zbędnych formalności. Zapewniamy powtarzalność i elastyczne terminy realizacji.
+                Od prototypu po krótkie serie produkcyjne - precyzyjnie, bez zbędnych formalności. Zapewniamy powtarzalność i elastyczne terminy realizacji.
               </p>
             </Reveal>
             <Reveal delay={200}>
@@ -111,17 +170,21 @@ export const CncPage: React.FC = () => {
           
           {/* Nieco wyższe proporcje (16:10) i obniżona kapsuła (negative bottom) */}
           <Reveal delay={300} className="relative w-full aspect-[4/3] lg:aspect-[16/10] group cursor-pointer mt-8 lg:mt-0">
-            <div className="absolute inset-0 bg-surface rounded-sm overflow-hidden flex items-center justify-center shadow-2xl border border-line-dark">
+            <button
+              type="button"
+              onClick={() => setSelectedImage({ name: "PG CNC 2030 ATC", image: "/park-maszynowy/cnc1.webp" })}
+              className="absolute inset-0 w-full h-full bg-surface rounded-sm overflow-hidden flex items-center justify-center shadow-2xl border border-line-dark outline-none focus-visible:ring-2 focus-visible:ring-copper cursor-pointer"
+              aria-label="Powiększ zdjęcie maszyny PG CNC 2030 ATC"
+            >
               <img 
                 src="/park-maszynowy/cnc1.webp" 
                 alt="Maszyna PG CNC 2030 ATC" 
-                className="w-full h-full object-cover grayscale opacity-50 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:grayscale-0 group-hover:opacity-100" 
+                className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" 
               />
-              {/* Gradient od dołu dla lepszego osadzenia w ciemnym motywie */}
-              <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent pointer-events-none group-hover:opacity-40 transition-opacity duration-700" />
-            </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-night/60 via-transparent to-transparent pointer-events-none group-hover:opacity-40 transition-opacity duration-700" />
+            </button>
             
-            <div className="absolute -bottom-12 lg:-bottom-16 -left-4 md:-left-8 lg:-left-12 bg-surface-2/95 backdrop-blur-sm p-6 shadow-xl border border-line-dark z-10 max-w-sm transition-transform duration-700 group-hover:-translate-y-2">
+            <div className="absolute -bottom-12 lg:-bottom-16 -left-4 md:-left-8 lg:-left-12 bg-surface-2/95 backdrop-blur-sm p-6 shadow-xl border border-line-dark z-10 max-w-sm transition-transform duration-700 group-hover:-translate-y-2 pointer-events-none">
               <span className="text-[10px] uppercase tracking-widest font-bold text-copper mb-2 block">PG CNC 2030 ATC</span>
               <p className="text-sm font-medium text-ivory/90 leading-relaxed">
                 Wielkoformatowe centra CNC, pole robocze do 3000 x 2000 mm, tolerancja obróbki ±0.1 mm, frezowanie 3D, nesting, wiercenie i rowkowanie.
@@ -210,19 +273,24 @@ export const CncPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {machines.map((machine, idx) => (
               <Reveal key={idx} delay={idx * 100}>
-                <div className="group cursor-pointer">
+                <button
+                  type="button"
+                  onClick={() => setSelectedImage(machine)}
+                  className="group cursor-pointer w-full text-left outline-none focus-visible:ring-2 focus-visible:ring-copper rounded-sm"
+                  aria-label={`Powiększ zdjęcie: ${machine.name}`}
+                >
                   <div className="w-full aspect-[4/3] bg-night overflow-hidden rounded-sm mb-4 relative border border-line-dark">
                     <img 
                       src={machine.image} 
                       alt={machine.name} 
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent pointer-events-none group-hover:opacity-20 transition-opacity duration-700" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-night/40 via-transparent to-transparent pointer-events-none group-hover:opacity-0 transition-opacity duration-700" />
                   </div>
                   <h4 className="text-ivory text-sm text-center font-medium group-hover:text-copper transition-colors duration-300">{machine.name}</h4>
-                </div>
+                </button>
               </Reveal>
             ))}
           </div>
@@ -237,7 +305,7 @@ export const CncPage: React.FC = () => {
                 Realizujemy zarówno pojedyncze zamówienia, jak i produkcję seryjną. Oferujemy indywidualną wycenę dla każdego zlecenia.
               </p>
               <p className="text-ivory/70 font-light leading-relaxed">
-                Chętnie podejmiemy współpracę jako zaplecze produkcyjne przy większych realizacjach komercyjnych, deweloperskich i prywatnych. Niezależnie czy jesteś stolarzem, architektem, czy reprezentujesz sieć retail – jeśli potrzebujesz mocy produkcyjnych do wykonania nietypowych detali, elementów meblowych czy wykończeń – jesteśmy idealnym partnerem.
+                Chętnie podejmiemy współpracę jako zaplecze produkcyjne przy większych realizacjach komercyjnych, deweloperskich i prywatnych. Niezależnie czy jesteś stolarzem, architektem, czy reprezentujesz sieć retail - jeśli potrzebujesz mocy produkcyjnych do wykonania nietypowych detali, elementów meblowych czy wykończeń - jesteśmy idealnym partnerem.
               </p>
             </Reveal>
           </div>

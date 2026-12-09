@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { XIcon } from './Icons';
 import { Reveal } from './Reveal';
@@ -27,48 +26,183 @@ const colorOptions: { id: MaterialVariant; name: string; bgClass: string }[] = [
 ];
 
 const catalogFronts: CatalogItem[] = [
-  { 
-    title: "F-1", 
-    desc: "Płaski / Uchwyt pełny", 
-    variant: "lithos", 
-    profile: "integrated-handle-full", 
-    longDesc: "Czysty, płaski front ze zintegrowanym uchwytem frezowanym na całej szerokości krawędzi. Kwintesencja minimalizmu i funkcjonalności.", 
-    detailGraphic: 'top-handle', 
-    detailLabel: 'DETAL: POCHWYT' 
-  },
-  { title: "F-2", desc: "Płaski / Uchwyt asymetryczny", variant: "lithos", profile: "integrated-handle", longDesc: "Minimalistyczny front z precyzyjnie wyfrezowanym, zintegrowanym uchwytem krawędziowym. Łączy w sobie czystość formy z najwyższą ergonomią bezuchwytowego otwierania.", zoomX: 85, zoomY: 8, zoomScale: 2.6 },
-  { title: "F-3", desc: "Płaski / Uchwyt symetryczny", variant: "lithos", profile: "integrated-handle-centered", longDesc: "Nowoczesny front z wycentrowanym, symetrycznym frezem uchwytowym. Zakończony eleganckimi skosami z obu stron.", zoomX: 85, zoomY: 8, zoomScale: 2.6 },
   {
-    title: "F-4",
+    title: "Sora",
+    desc: "Płaski / Uchwyt pełny",
+    variant: "lithos",
+    profile: "integrated-handle-full",
+    longDesc: "W Japonii słowo sora oznacza niebo i niczym nieograniczoną przestrzeń. Tak właśnie działa ten front - nieprzerwana linia frezowanego uchwytu biegnie przez całą jego szerokość, wnosząc do zabudowy spokój i wizualny oddech.",
+    detailGraphic: 'top-handle',
+    detailLabel: 'DETAL: POCHWYT'
+  },
+  {
+    title: "Lado",
+    desc: "Płaski / Uchwyt asymetryczny",
+    variant: "lithos",
+    profile: "integrated-handle",
+    longDesc: "Hiszpanie słowem lado określają bok i kierunek, co trafnie oddaje charakter tego wzoru. Przesunięty na jedną stronę uchwyt świadomie przełamuje przewidywalność gładkiej tafli, zamieniając prostą szafkę w dyskretny akcent architektoniczny.",
+    zoomX: 85,
+    zoomY: 8,
+    zoomScale: 2.6
+  },
+  {
+    title: "Alto",
+    desc: "Płaski / Uchwyt symetryczny",
+    variant: "lithos",
+    profile: "integrated-handle-centered",
+    longDesc: "We Włoszech alto kojarzy się z tym, co wznosi się ku górze i przyciąga spojrzenie. Centralnie osadzony uchwyt na górnej krawędzi docenią miłośnicy symetrii, którzy w minimalizmie szukają czytelnego, wygodnego w dotyku detalu.",
+    zoomX: 85,
+    zoomY: 8,
+    zoomScale: 2.6
+  },
+  {
+    title: "Ombra",
     desc: "Płaski / Uchwyt ukryty",
     variant: "lithos",
     profile: "integrated-handle-hidden",
-    longDesc: "Front z wycięciem w górnej krawędzi. Front od przodu zachowuje jednolitą, gładką płaszczyznę, a frez uchwytowy pozostaje całkowicie niewidoczny.",
+    longDesc: "Włoscy projektanci od dekad traktują cień - ombrę - jak pełnoprawny materiał budulcowy. W tym froncie ukryty uchwyt całkowicie znika z pola widzenia, pozostawiając jedynie miękką, elegancką linię cienia dzielącą płaszczyzny mebla.",
     detailGraphic: 'hidden-handle',
     detailLabel: 'Detal: ukryty uchwyt'
   },
-  { title: "F-5", desc: "Płaski / Gładki", variant: "lithos", profile: "flat", longDesc: "Klasyczny, gładki front lakierowany bez żadnych dodatkowych frezowań i detali. Minimalistyczna, jednolita płaszczyzna, która stanowi doskonałą bazę dla nowoczesnych projektów.", zoomX: 90, zoomY: 8, zoomScale: 2.6 },
-  { title: "F-6", desc: "Ramowy / Wypukła płycina", variant: "lithos", profile: "raised-panel", longDesc: "Klasyczny front ramowy z frezowaną, wypukłą płyciną wewnętrzną. Wprowadza tradycyjny, elegancki charakter do nowoczesnych projektów, nawiązując do najwyższej klasy stolarki angielskiej.", zoomX: 80, zoomY: 17, zoomScale: 2.6 },
-  { title: "F-7", desc: "Płaski / Mikroramka", variant: "lithos", profile: "micro-frame", longDesc: "Nowoczesny front z niezwykle cienką, subtelną ramką na samych krawędziach. Idealny kompromis między gładkim minimalizmem a klasycznym, ramiakowym stylem.", zoomX: 90, zoomY: 8, zoomScale: 2.8 },
-  { title: "F-8", desc: "Ramowy / Shaker", variant: "lithos", profile: "shaker", longDesc: "Klasyczny, ponadczasowy front ramiakowy (tzw. Shaker) z głęboko osadzoną, płaską płyciną opadającą pod kątem 45 stopni. Wprowadza architektoniczny rygor i czystość formy.", zoomX: 80, zoomY: 17, zoomScale: 2.6 },
-  { title: "F-9", desc: "Ramowy / Klasyczny z frezem", variant: "lithos", profile: "complex-raised-panel", longDesc: "Rozbudowany front klasyczny łączący szeroką ramę, podwójne fazy pod kątem 45 stopni (w dół i w górę) oraz dodatkowy, subtelny frez obwiedniowy na zewnętrznej płaszczyźnie.", zoomX: 75, zoomY: 23, zoomScale: 2.6 },
-  { title: "F-10", desc: "Ramowy / Podwójny schodek", variant: "lithos", profile: "double-stepped-panel", longDesc: "Elegancki front z szeroką ramą, która schodkuje w dół pod kątem 45 stopni, rozdzielona płaską frezą i kolejnym spadkiem, aż do zagłębionej płyciny. Nowoczesna interpretacja tradycyjnego stylu ramiakowego.", zoomX: 75, zoomY: 23, zoomScale: 2.6 },
-  { title: "F-11", desc: "Ramowy / Pionowe ramiaki", variant: "lithos", profile: "vertical-stiles-raised", longDesc: "Front inspirowany klasyczną konstrukcją z wyraźnymi, pionowymi fugami przechodzącymi przez całą wysokość. Wewnętrzna płycina jest dodatkowo wyprofilowana i wypukła, wprowadzając rzemieślniczy, tradycyjny detal do zabudowy.", zoomX: 75, zoomY: 23, zoomScale: 2.6 },
-  { title: "F-12", desc: "Ryflowany / Płaskie frezy", variant: "lithos", profile: "flat-grooves", longDesc: "Front ryflowany o geometrycznym, technicznym charakterze. Pionowe, płaskie wycięcia tworzą powtarzalny, nowoczesny rytm. Idealny do urozmaicenia gładkich powierzchni zabudowy.", zoomX: 90, zoomY: 8, zoomScale: 2.8 },
-  { title: "F-13", desc: "Płaski / Frez obwiedniowy", variant: "lithos", profile: "grooved", longDesc: "Klasyczny, elegancki front z subtelnym, pojedynczym frezem obwiedniowym. Detal, który dodaje wyrafinowania bez obciążania przestrzeni.", zoomX: 90, zoomY: 8, zoomScale: 2.8 },
-  { title: "F-14", desc: "Ryflowany / Wklęsłe frezy", variant: "lithos", profile: "concave-grooves", longDesc: "Gęste, rytmiczne ryflowanie w formie wklęsłych wcięć oddzielonych wąskimi, płaskimi paskami. Niezwykle taktylna powierzchnia o mocnym, wertykalnym rysunku.", zoomX: 90, zoomY: 8, zoomScale: 2.8 },
   {
-    title: "F-15",
+    title: "Pura",
+    desc: "Płaski / Gładki",
+    variant: "lithos",
+    profile: "flat",
+    longDesc: "Gdy forma nie potrzebuje żadnych ozdobników, na południu Europy określa się ją słowem pura - czysta i esencjonalna. Idealnie gładka tafla tworzy spokojne tło, które oddaje pierwszeństwo szlachetnemu kolorowi, światłu i proporcjom wnętrza.",
+    zoomX: 90,
+    zoomY: 8,
+    zoomScale: 2.6
+  },
+  {
+    title: "Alba",
+    desc: "Ramowy / Wypukła płycina",
+    variant: "lithos",
+    profile: "raised-panel",
+    longDesc: "Pierwszy moment świtu, zanim słońce wyostrzy kontury, Włosi nazywają albą. Wypukła płycina pracuje podobnie - łagodnie załamuje poranne światło, nadając klasycznej ramie świeżość i rzeźbiarską głębię.",
+    zoomX: 80,
+    zoomY: 17,
+    zoomScale: 2.6
+  },
+  {
+    title: "Filo",
+    desc: "Płaski / Mikroramka",
+    variant: "lithos",
+    profile: "micro-frame",
+    longDesc: "Włoscy rzemieślnicy mówią filo, opisując cienką nić i jubilerską precyzję linii. Ultradelikatna mikroramka subtelnie obrysowuje gładką powierzchnię, tworząc pomost między współczesnym minimalizmem a ponadczasową elegancją.",
+    zoomX: 90,
+    zoomY: 8,
+    zoomScale: 2.8
+  },
+  {
+    title: "Vero",
+    desc: "Ramowy / Shaker",
+    variant: "lithos",
+    profile: "shaker",
+    longDesc: "Prawdziwość i brak zbędnych masek - dokładnie to we Włoszech kryje się pod słowem vero. Front jest hołdem dla proporcji stylu Shaker, w którym liczy się szczere stolarstwo i forma odporna na chwilowe mody.",
+    zoomX: 80,
+    zoomY: 17,
+    zoomScale: 2.6
+  },
+  {
+    title: "Reale",
+    desc: "Ramowy / Klasyczny z frezem",
+    variant: "lithos",
+    profile: "complex-raised-panel",
+    longDesc: "W języku włoskim jedno słowo - reale - łączy królewską dostojność z autentycznością. To najbardziej rozbudowany, wielowymiarowy frez w kolekcji, stworzony dla reprezentacyjnych wnętrz, w których bogactwo detalu idzie w parze z wyważoną proporcją.",
+    zoomX: 75,
+    zoomY: 23,
+    zoomScale: 2.6
+  },
+  {
+    title: "Scala",
+    desc: "Ramowy / Podwójny schodek",
+    variant: "lithos",
+    profile: "double-stepped-panel",
+    longDesc: "W architekturze scala oznacza zarówno stopień, jak i właściwą miarę całości. Podwójny, schodkowy profil ramy rysuje na powierzchni szlachetną grę światłocienia, bezbłędnie wpisując się w estetykę modern classic.",
+    zoomX: 75,
+    zoomY: 23,
+    zoomScale: 2.6
+  },
+  {
+    title: "Talia",
+    desc: "Ramowy / Pionowe ramiaki",
+    variant: "lithos",
+    profile: "vertical-stiles-raised",
+    longDesc: "W mitologii to symbol wdzięku i rozkwitu, a w projektowaniu - skojarzenie ze smukłą, uporządkowaną sylwetką. Wyraźne pionowe ramiaki optycznie wysmuklają bryłę mebla, podkreślając kunszt tradycyjnej stolarki.",
+    zoomX: 75,
+    zoomY: 23,
+    zoomScale: 2.6
+  },
+  {
+    title: "Tono",
+    desc: "Ryflowany / Płaskie frezy",
+    variant: "lithos",
+    profile: "flat-grooves",
+    longDesc: "Włosi mówią o właściwym tono, gdy we wnętrzu wszystko współgra i nic nie krzyczy o uwagę. Szerokie, płaskie frezy wprowadzają właśnie taki spokojny, uporządkowany rytm, który pięknie dyscyplinuje większe powierzchnie zabudowy.",
+    zoomX: 90,
+    zoomY: 8,
+    zoomScale: 2.8
+  },
+  {
+    title: "Aura",
+    desc: "Płaski / Frez obwiedniowy",
+    variant: "lithos",
+    profile: "grooved",
+    longDesc: "Starożytni Grecy nazywali aurą delikatny powiew i subtelną poświatę wokół kształtu. Cienki frez obwiedniowy działa w ten sam sposób - miękko zarysowuje krawędź gładkiego frontu, dodając mu głębi bez wizualnego ciężaru.",
+    zoomX: 90,
+    zoomY: 8,
+    zoomScale: 2.8
+  },
+  {
+    title: "Marea",
+    desc: "Ryflowany / Wklęsłe frezy",
+    variant: "lithos",
+    profile: "concave-grooves",
+    longDesc: "Na wybrzeżach południa marea oznacza przypływ i miarowy oddech morza. Płynne, wklęsłe żłobienia miękko prowadzą światło po froncie, wprowadzając do nowoczesnych zabudów organiczną głębię i rzeźbiarski spokój.",
+    zoomX: 90,
+    zoomY: 8,
+    zoomScale: 2.8
+  },
+  {
+    title: "Vela",
     desc: "Ryflowany / Półwałek",
     variant: "lithos",
     profile: "half-round",
-    longDesc: "Niezwykle modne ryflowanie o miękkim, wypukłym profilu półwałka. Tworzy powtarzalny, organiczny wzór, który doskonale rozprasza światło i nadaje wnętrzu przytulny, a zarazem nowoczesny charakter. Każdy półwałek ma 10 mm szerokości, a między nimi pozostaje 1 mm przerwy.",
+    longDesc: "Lekkość żagla miękko pracującego na wietrze - taki właśnie obraz przywołuje włoskie słowo vela. Drobny, gęsty półwałek tworzy niemal tekstylny efekt, który łagodzi geometrię mebli i naturalnie odnajduje się w estetyce Japandi oraz soft luxury. Każdy półwałek ma 10 mm szerokości, a między nimi pozostaje 1 mm przerwy.",
     detailGraphic: 'half-round',
     detailLabel: 'Detal: półwałek 10 mm'
   },
-  { title: "F-16", desc: "Witryna / Szprosy krzyżowe", variant: "lithos", profile: "mullion-frame", longDesc: "Klasyczny front witrynowy z krzyżowymi szprosami i fazowanymi krawędziami okienek pod kątem 45 stopni. Nadaje zabudowie lekkości i eksponuje zawartość szafek.", zoomX: 50, zoomY: 50, zoomScale: 2.8 },
-  { title: "F-17", desc: "Witryna / Szklana tafla", variant: "lithos", profile: "glass-frame", longDesc: "Klasyczna witryna z szeroką ramą, ściętą precyzyjnie pod kątem 45 stopni w kierunku pojedynczej, dużej tafli szkła. Minimalistyczna forma otwierająca przestrzeń wewnątrz szafki.", zoomX: 80, zoomY: 17, zoomScale: 2.6 },
-  { title: "F-18", desc: "Ramowy / Kratka", variant: "lithos", profile: "lattice-frame", longDesc: "Front ramowy z klasycznym, ukośnym dziurkowaniem (kratką) w płaskiej płycinie. Ścięcie ramki pod kątem 45 stopni płynnie łączy się z dekoracyjnym, ażurowym środkiem, zapewniając wentylację i unikalny styl retro.", zoomX: 75, zoomY: 23, zoomScale: 2.6 },
+  {
+    title: "Atrio",
+    desc: "Witryna / Szprosy krzyżowe",
+    variant: "lithos",
+    profile: "mullion-frame",
+    longDesc: "W klasycznej architekturze atrium było jasnym sercem domu, wpuszczającym światło w głąb pomieszczeń. Krzyżowe szprosy dzielą szklaną taflę na eleganckie kwatery, wnosząc do zabudowy oddech i ponadczasowy, salonowy szyk.",
+    zoomX: 50,
+    zoomY: 50,
+    zoomScale: 2.8
+  },
+  {
+    title: "Claro",
+    desc: "Witryna / Szklana tafla",
+    variant: "lithos",
+    profile: "glass-frame",
+    longDesc: "W krajach hiszpańskojęzycznych claro oznacza coś jasnego, przejrzystego i oczywistego. Duża, niczym niepodzielona tafla szkła w smukłej ramie eksponuje zawartość witryny i odejmuje ciężar wysokim zabudowom.",
+    zoomX: 80,
+    zoomY: 17,
+    zoomScale: 2.6
+  },
+  {
+    title: "Lino",
+    desc: "Ramowy / Kratka",
+    variant: "lithos",
+    profile: "lattice-frame",
+    longDesc: "Śródziemnomorski len - lino - od wieków kojarzy się z naturalnym, oddychającym splotem. Ażurowa kratka w klasycznej ramie ociepla bryłę mebla i sprawdza się wszędzie tam, gdzie spiżarnia, kuchnia lub garderoba potrzebują swobodnej cyrkulacji powietrza.",
+    zoomX: 75,
+    zoomY: 23,
+    zoomScale: 2.6
+  }
 ];
 
 const mix = (hex: string, target: string, t: number): string => {
@@ -83,7 +217,7 @@ const mix = (hex: string, target: string, t: number): string => {
 };
 
 /**
- * Detal uchwytu (Pochwyt frontu F-1) - Kopią 1:1 do ukrytego uchwytu, z asymetrią ścianek.
+ * Detal uchwytu (Pochwyt frontu Sora) - z asymetrią ścianek.
  */
 const TopHandleDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) => {
   const baseColors: Record<MaterialVariant, string> = {
@@ -169,7 +303,7 @@ const TopHandleDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) =>
   const seam = { strokeWidth: 1, strokeLinejoin: 'round' as const };
 
   return (
-    <svg viewBox="0 0 400 400" className="w-full h-full animate-in fade-in duration-300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pochwyt frontu F-1, widok pod kątem z góry">
+    <svg viewBox="0 0 400 400" className="w-full h-full animate-in fade-in duration-300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pochwyt frontu Sora, widok pod kątem z góry">
       <defs>
         <radialGradient id={idBg} cx="50%" cy="45%" r="60%">
           <stop offset="0%" stopColor={bgCenter} />
@@ -217,7 +351,7 @@ const TopHandleDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) =>
 
 
 /**
- * Detal ukrytego uchwytu F-4.
+ * Detal ukrytego uchwytu Ombra.
  */
 const HiddenHandleDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) => {
   const baseColors: Record<MaterialVariant, string> = {
@@ -295,7 +429,7 @@ const HiddenHandleDetail: React.FC<{ variant: MaterialVariant }> = ({ variant })
   const seam = { strokeWidth: 1, strokeLinejoin: 'round' as const };
 
   return (
-    <svg viewBox="0 0 400 400" className="w-full h-full animate-in fade-in duration-300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ukryty uchwyt frontu F-4, widok pod kątem z góry">
+    <svg viewBox="0 0 400 400" className="w-full h-full animate-in fade-in duration-300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ukryty uchwyt frontu Ombra, widok pod kątem z góry">
       <defs>
         <radialGradient id={idBg} cx="50%" cy="45%" r="60%">
           <stop offset="0%" stopColor={bgCenter} />
@@ -342,11 +476,8 @@ const HiddenHandleDetail: React.FC<{ variant: MaterialVariant }> = ({ variant })
 };
 
 /**
- * Detal ryflowania F-15 (Poprawiony)
- * Półwałki biegną po DŁUGIM boku. (wyciągnięte pionowo, a płyta schodzi na prawo).
- *
- * v5: wyraźnie walcowate półwałki (własny gradient na każdy półwałek, połysk
- * i cień), jaśniejsza górna płaszczyzna z czytelnym profilem.
+ * Detal ryflowania Vela (półwałek)
+ * Półwałki biegną po DŁUGIM boku (wyciągnięte pionowo, a płyta schodzi na prawo).
  */
 const HalfRoundDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) => {
   const baseColors: Record<MaterialVariant, string> = {
@@ -363,9 +494,7 @@ const HalfRoundDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) =>
   // --- Kolory ---
   const frontTop = isDark ? mix(base, '#ffffff', 0.12) : mix(base, '#ffffff', 0.10);
   const frontBottom = isDark ? mix(base, '#ffffff', 0.04) : mix(base, '#000000', 0.05);
-  // Górna płaszczyzna jaśniejsza niż wcześniej - mocniej odcina się profil półwałków
   const ledge = isDark ? mix(base, '#ffffff', 0.38) : mix(base, '#ffffff', 0.45);
-  // Szczeliny: ciemniejsze niż w v4, ale nie czarne
   const wallMid = isDark ? mix(base, '#000000', 0.45) : mix(base, '#000000', 0.34);
 
   const bgCenter = isDark ? '#443c35' : '#3a332e';
@@ -388,7 +517,7 @@ const HalfRoundDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) =>
   const AX = 105;
   const AY = 262;
 
-  // --- Perspektywa jak w F-4: głębia = wektor (600, -480) ---
+  // --- Perspektywa: głębia = wektor (600, -480) ---
   const DX = 600;
   const DY = -480;
   const dirLen = Math.hypot(DX, DY);
@@ -429,7 +558,6 @@ const HalfRoundDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) =>
         poly(vis) +
         ` L ${fmt(last[0])} ${fmt(last[1] + HEIGHT)}` +
         ` L ${fmt(first[0])} ${fmt(first[1] + HEIGHT)} Z`,
-      // zakres X widocznej części tego półwałka - gradient liczony dokładnie po nim
       x1: first[0],
       x2: last[0]
     };
@@ -463,7 +591,7 @@ const HalfRoundDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) =>
       className="w-full h-full animate-in fade-in duration-300"
       preserveAspectRatio="xMidYMid slice"
       role="img"
-      aria-label="Detal frontu F-15: półwałki 10 mm ze szczeliną 1 mm, widok pod kątem z góry"
+      aria-label="Detal frontu Vela: półwałki 10 mm ze szczeliną 1 mm, widok pod kątem z góry"
     >
       <defs>
         <radialGradient id={idBg} cx="50%" cy="45%" r="60%">
@@ -781,7 +909,7 @@ export const CatalogPage: React.FC = () => {
               {[
                 { title: "Wybierz wzór", desc: "Zwróć uwagę na głębokość frezu oraz opcje uchwytów wpuszczanych." },
                 { title: "Wybierz wykończenie", desc: "Oferujemy mat, półmat oraz wysoki połysk. Każdy front może być przygotowany również w surowym MDF." },
-                { title: "Wyślij zapytanie", desc: "Podaj kod frontu i zestawienie formatek do szybkiej wyceny." }
+                { title: "Wyślij zapytanie", desc: "Podaj nazwę frontu i zestawienie formatek do szybkiej wyceny." }
               ].map((step, idx) => (
                 <Reveal key={idx} delay={idx * 100}>
                   <div className="group relative flex gap-8 py-8 hairline-dark-b hover:bg-surface-2 transition-colors duration-500 px-4 -mx-4">
@@ -808,7 +936,7 @@ export const CatalogPage: React.FC = () => {
                 <div className="relative z-10">
                   <h3 className="font-serif text-3xl text-ivory mb-6">Potrzebujesz wyceny konkretnych wzorów?</h3>
                   <p className="mb-10 text-ivory/70 font-light leading-relaxed">
-                    Skopiuj numery wzorów z katalogu, dodaj wymiary i prześlij zapytanie do naszego zespołu za pomocą formularza.
+                    Skopiuj nazwy wzorów z katalogu, dodaj wymiary i prześlij zapytanie do naszego zespołu za pomocą formularza.
                   </p>
                   <a
                     href="#kontakt"
