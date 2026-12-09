@@ -715,115 +715,126 @@ export const CatalogPage: React.FC = () => {
   return (
     <div className="pt-16 md:pt-24 pb-24 md:pb-32 bg-night min-h-screen">
 
-      {/* --- MODAL DETALU FRONTU --- */}
+      {/* {/* --- MODAL DETALU FRONTU --- */}
       {selectedFront && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 bg-night/90 backdrop-blur-sm transition-opacity duration-300">
-
-          <div className="relative w-full max-w-[1600px] w-[98vw] bg-surface rounded-sm shadow-2xl flex flex-col md:flex-row overflow-hidden animate-in fade-in zoom-in-95 duration-300 max-h-[95dvh] md:h-[94vh] border border-line-dark">
-
-            <button
-              onClick={() => setSelectedFront(null)}
-              className="absolute top-3 right-3 md:top-8 md:right-8 p-2 text-ivory hover:text-copper transition-colors z-50 bg-surface-2 backdrop-blur-md rounded-full border border-line-dark outline-none focus-visible:ring-2 focus-visible:ring-copper shadow-sm"
-              aria-label="Zamknij podgląd"
+        <div
+          className="fixed inset-0 z-50 overflow-y-auto bg-night/90 backdrop-blur-sm transition-opacity duration-300"
+          onClick={() => setSelectedFront(null)}
+        >
+          <div className="min-h-full flex items-center justify-center p-3 sm:p-6 md:p-8">
+            <div
+              className="relative w-full max-w-6xl bg-surface rounded-sm shadow-2xl flex flex-col md:flex-row overflow-hidden animate-in fade-in zoom-in-95 duration-300 border border-line-dark"
+              onClick={(e) => e.stopPropagation()}
             >
-              <XIcon className="w-6 h-6 md:w-8 md:h-8" aria-hidden="true" />
-            </button>
+              <button
+                onClick={() => setSelectedFront(null)}
+                className="absolute top-3 right-3 md:top-6 md:right-6 p-2 text-ivory hover:text-copper transition-colors z-50 bg-surface-2 backdrop-blur-md rounded-full border border-line-dark outline-none focus-visible:ring-2 focus-visible:ring-copper shadow-sm cursor-pointer"
+                aria-label="Zamknij podgląd"
+              >
+                <XIcon className="w-6 h-6 md:w-7 md:h-7" aria-hidden="true" />
+              </button>
 
-            {/* LEWA STRONA: Grafika i Swatche */}
-            <div className="w-full md:w-1/2 bg-night p-6 pt-12 pb-8 md:p-20 lg:p-24 relative flex flex-col items-center justify-center min-h-[340px] md:min-h-0 md:h-full shrink-0 border-b md:border-b-0 md:border-r border-line-dark overflow-y-auto">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(184,107,62,0.12),transparent_70%)] pointer-events-none scale-150" />
+              {/* LEWA STRONA: Grafika i Swatche */}
+              <div className="w-full md:w-1/2 bg-night px-6 pt-14 pb-8 md:px-10 md:py-12 lg:px-14 lg:py-14 relative flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-line-dark">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(184,107,62,0.12),transparent_70%)] pointer-events-none" />
 
-              <div className="relative w-full max-w-[160px] sm:max-w-[200px] md:max-w-[280px] lg:max-w-[340px] aspect-[3/4] rounded-sm mt-4 md:mt-0 shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
-                <FrontBacking profile={selectedFront.profile}>
-                  <MaterialPanel variant={activeVariant} profile={selectedFront.profile} className="w-full h-full rounded-sm transition-all duration-300" />
-                </FrontBacking>
+                {/* Kontener frontu z zapasem na lupę, żeby nic się nie ucinało */}
+                <div className="relative w-full max-w-[260px] sm:max-w-[300px] md:max-w-[340px] lg:max-w-[380px] pt-10 pr-10 sm:pt-12 sm:pr-12 md:pt-14 md:pr-14 flex items-center justify-center">
+                  <div className="relative w-full max-w-[170px] sm:max-w-[200px] md:max-w-[220px] lg:max-w-[260px] aspect-[3/4] rounded-sm shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
+                    <FrontBacking profile={selectedFront.profile}>
+                      <MaterialPanel variant={activeVariant} profile={selectedFront.profile} className="w-full h-full rounded-sm transition-all duration-300" />
+                    </FrontBacking>
 
-                {/* Lupa powiększająca */}
-                <div className="absolute -top-16 -right-20 sm:-top-24 sm:-right-28 md:-top-[110px] md:-right-[150px] lg:-top-[170px] lg:-right-[200px] w-40 h-40 sm:w-48 sm:h-48 md:w-72 md:h-72 lg:w-[340px] lg:h-[340px] rounded-full border-[4px] md:border-[8px] border-line-dark shadow-2xl overflow-hidden z-20 pointer-events-none bg-surface flex items-center justify-center">
-                  {selectedFront.detailGraphic ? (
-                    <>
-                      {selectedFront.detailGraphic === 'half-round' && (
-                        <HalfRoundDetail key={activeVariant} variant={activeVariant} />
-                      )}
-                      {selectedFront.detailGraphic === 'hidden-handle' && (
-                        <HiddenHandleDetail key={activeVariant} variant={activeVariant} />
-                      )}
-                      {selectedFront.detailGraphic === 'top-handle' && (
-                        <TopHandleDetail key={activeVariant} variant={activeVariant} />
-                      )}
-                      {selectedFront.detailLabel && (
-                        <div className="absolute left-1/2 -translate-x-1/2 top-4 sm:top-6 md:top-8 bg-night/70 backdrop-blur-sm rounded-full px-2 md:px-3 py-1 z-10">
-                          <span className="text-[7px] sm:text-[9px] md:text-[10px] uppercase tracking-wider md:tracking-widest font-semibold text-ivory whitespace-nowrap">
-                            {selectedFront.detailLabel}
-                          </span>
+                    {/* Lupa powiększająca osadzona w bezpiecznym obszarze */}
+                    <div className="absolute -top-10 -right-10 sm:-top-12 sm:-right-12 md:-top-14 md:-right-14 w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 lg:w-52 lg:h-52 rounded-full border-[4px] md:border-[6px] border-line-dark shadow-2xl overflow-hidden z-20 pointer-events-none bg-surface flex items-center justify-center">
+                      {selectedFront.detailGraphic ? (
+                        <>
+                          {selectedFront.detailGraphic === 'half-round' && (
+                            <HalfRoundDetail key={activeVariant} variant={activeVariant} />
+                          )}
+                          {selectedFront.detailGraphic === 'hidden-handle' && (
+                            <HiddenHandleDetail key={activeVariant} variant={activeVariant} />
+                          )}
+                          {selectedFront.detailGraphic === 'top-handle' && (
+                            <TopHandleDetail key={activeVariant} variant={activeVariant} />
+                          )}
+                          {selectedFront.detailLabel && (
+                            <div className="absolute left-1/2 -translate-x-1/2 top-3 sm:top-4 md:top-5 bg-night/70 backdrop-blur-sm rounded-full px-2 md:px-3 py-0.5 z-10">
+                              <span className="text-[7px] sm:text-[8px] md:text-[9px] uppercase tracking-wider font-semibold text-ivory whitespace-nowrap">
+                                {selectedFront.detailLabel}
+                              </span>
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <div className="absolute inset-0">
+                          <div
+                            className="absolute left-1/2 top-1/2 w-[170px] sm:w-[200px] md:w-[220px] lg:w-[260px] aspect-[3/4] rounded-sm"
+                            style={{
+                              transformOrigin: `${selectedFront.zoomX ?? 125}% ${selectedFront.zoomY ?? -25}%`,
+                              transform: `translate(${-(selectedFront.zoomX ?? 125)}%, ${-(selectedFront.zoomY ?? -25)}%) scale(${selectedFront.zoomScale ?? 2.8})`
+                            }}
+                          >
+                            <FrontBacking profile={selectedFront.profile}>
+                              <MaterialPanel
+                                variant={activeVariant}
+                                profile={selectedFront.profile}
+                                className="w-full h-full"
+                              />
+                            </FrontBacking>
+                          </div>
                         </div>
                       )}
-                    </>
-                  ) : (
-                    <div className="absolute inset-0">
-                      <div
-                        className="absolute left-1/2 top-1/2 w-[160px] sm:w-[200px] md:w-[280px] lg:w-[340px] aspect-[3/4] rounded-sm"
-                        style={{
-                          transformOrigin: `${selectedFront.zoomX ?? 125}% ${selectedFront.zoomY ?? -25}%`,
-                          transform: `translate(${-(selectedFront.zoomX ?? 125)}%, ${-(selectedFront.zoomY ?? -25)}%) scale(${selectedFront.zoomScale ?? 2.8})`
-                        }}
-                      >
-                        <FrontBacking profile={selectedFront.profile}>
-                          <MaterialPanel
-                            variant={activeVariant}
-                            profile={selectedFront.profile}
-                            className="w-full h-full"
-                          />
-                        </FrontBacking>
-                      </div>
                     </div>
-                  )}
+                  </div>
+                </div>
+
+                {/* SEKCJA Z WARIANTAMI KOLORYSTYCZNYMI */}
+                <div className="relative z-10 mt-8 md:mt-10 flex gap-4 md:gap-5 items-center justify-center w-full">
+                  {colorOptions.map((opt) => (
+                    <button
+                      key={opt.id}
+                      onClick={() => setActiveVariant(opt.id)}
+                      className="group relative flex flex-col items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-night rounded-sm cursor-pointer"
+                      title={opt.name}
+                      aria-label={`Wybierz kolor ${opt.name}`}
+                    >
+                      <span
+                        className={`w-10 h-10 md:w-12 md:h-12 rounded-sm border-[2px] transition-all duration-300 flex items-center justify-center ${opt.bgClass} ${
+                          activeVariant === opt.id
+                            ? 'border-copper scale-115 shadow-[0_0_20px_rgba(184,107,62,0.5)] z-10'
+                            : 'border-line-dark/50 hover:border-gold/50'
+                        }`}
+                      >
+                        <span className="w-full h-full block rounded-[2px] shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)]" />
+                      </span>
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {/* SEKCJA Z WARIANTAMI KOLORYSTYCZNYMI */}
-              <div className="relative z-10 mt-12 md:mt-16 flex gap-5 md:gap-7 items-center justify-center w-full">
-                {colorOptions.map((opt) => (
-                  <button
-                    key={opt.id}
-                    onClick={() => setActiveVariant(opt.id)}
-                    className="group relative flex flex-col items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-night rounded-sm"
-                    title={opt.name}
-                    aria-label={`Wybierz kolor ${opt.name}`}
-                  >
-                    <span
-                      className={`w-10 h-10 md:w-14 md:h-14 rounded-sm border-[2px] transition-all duration-300 flex items-center justify-center ${opt.bgClass} ${
-                        activeVariant === opt.id
-                          ? 'border-copper scale-125 shadow-[0_0_25px_rgba(184,107,62,0.6)] z-10'
-                          : 'border-line-dark/50 hover:border-gold/50'
-                      }`}
-                    >
-                      <span className="w-full h-full block rounded-[2px] shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)]" />
-                    </span>
-                  </button>
-                ))}
+              {/* PRAWA STRONA: Teksty */}
+              <div className="w-full md:w-1/2 p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col justify-center text-center md:text-left">
+                <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-ivory mb-2 md:mb-3">
+                  {selectedFront.title}
+                </h2>
+                <p className="text-[10px] md:text-[11px] uppercase tracking-widest font-semibold text-gold mb-5 md:mb-8">
+                  {selectedFront.desc}
+                </p>
+
+                <p className="text-ivory/70 font-light leading-relaxed mb-8 md:mb-10 text-sm sm:text-base lg:text-lg text-left">
+                  {selectedFront.longDesc}
+                </p>
+
+                <a
+                  href="#kontakt"
+                  onClick={handleContactClick}
+                  className="bg-[linear-gradient(135deg,var(--color-copper),var(--color-gold))] text-night px-7 py-3.5 md:px-10 md:py-4 text-[14px] md:text-[15px] font-medium hover:brightness-110 transition-all rounded-sm inline-block w-max mx-auto md:mx-0 shadow-[0_0_20px_rgba(184,107,62,0.15)] hover:shadow-[0_0_30px_rgba(184,107,62,0.25)] outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                >
+                  Zapytaj o ten front
+                </a>
               </div>
-
             </div>
-
-            {/* PRAWA STRONA: Teksty */}
-            <div className="w-full md:w-1/2 p-5 sm:p-8 md:p-16 lg:p-24 flex flex-col justify-center text-center md:text-left overflow-y-auto">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-7xl text-ivory mb-1 md:mb-4">{selectedFront.title}</h2>
-              <p className="text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-widest font-semibold text-gold mb-3 md:mb-10">{selectedFront.desc}</p>
-
-              <p className="text-ivory/70 font-light leading-snug md:leading-relaxed mb-6 md:mb-12 text-[14px] sm:text-[15px] md:text-xl lg:text-2xl text-left">
-                {selectedFront.longDesc}
-              </p>
-
-              <a
-                href="#kontakt"
-                onClick={handleContactClick}
-                className="bg-[linear-gradient(135deg,var(--color-copper),var(--color-gold))] text-night px-6 py-3 md:px-12 md:py-5 text-[14px] md:text-lg font-medium hover:brightness-110 transition-all rounded-sm inline-block w-max mx-auto md:mx-0 mt-1 shadow-[0_0_20px_rgba(184,107,62,0.15)] hover:shadow-[0_0_30px_rgba(184,107,62,0.25)] outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-              >
-                Zapytaj o ten front
-              </a>
-            </div>
-
           </div>
         </div>
       )}
