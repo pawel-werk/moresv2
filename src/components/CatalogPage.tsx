@@ -249,7 +249,7 @@ const TopHandleDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) =>
   const NOTCH_RATIO = 0.68; // szerokość wycięcia / grubość frontu
   const ANGLE_DEG = 38.7; // kąt perspektywy
   const SCALE = 0.25;     // powiększenie całego detalu w kadrze
-  const TOP_SCREEN = 168; // pozycja górnej krawędzi na ekranie (z zapasem pod pigułkę)
+  const TOP_SCREEN = 140; // pozycja górnej krawędzi na ekranie
   const ROUND = 1.2;      // zaokrąglenie narożników
   
   const NOTCH_DEPTH = 1.14;  // głębokość łuku
@@ -381,7 +381,7 @@ const HiddenHandleDetail: React.FC<{ variant: MaterialVariant }> = ({ variant })
   const NOTCH_RATIO = 0.68;
   const ANGLE_DEG = 38.7;
   const SCALE = 0.25;
-  const TOP_SCREEN = 168; // z zapasem pod pigułkę
+  const TOP_SCREEN = 140;
   const ROUND = 1.2;
   const NOTCH_DEPTH = 1.14;
   const NOTCH_LIFT = 0.67;
@@ -513,9 +513,9 @@ const HalfRoundDetail: React.FC<{ variant: MaterialVariant }> = ({ variant }) =>
   const RAD = FLUTE / 2;
   const HEIGHT = 320;  // wysokość frontu (i tak ucinana przez kadr)
 
-  // Pozycja w kadrze (viewBox 400x400) - z zapasem pod pigułkę
+  // Pozycja w kadrze (viewBox 400x400)
   const AX = 105;
-  const AY = 292;
+  const AY = 262;
 
   // --- Perspektywa: głębia = wektor (600, -480) ---
   const DX = 600;
@@ -759,7 +759,7 @@ export const CatalogPage: React.FC = () => {
                             <TopHandleDetail key={activeVariant} variant={activeVariant} />
                           )}
                           {selectedFront.detailLabel && (
-                            <div className="absolute left-1/2 -translate-x-1/2 top-2.5 sm:top-3.5 md:top-4 bg-night/80 backdrop-blur-sm rounded-full px-2 md:px-3 py-0.5 z-10">
+                            <div className="absolute left-1/2 -translate-x-1/2 top-4 sm:top-5 md:top-6 bg-night/80 backdrop-blur-sm rounded-full px-2 md:px-3 py-0.5 z-10">
                               <span className="text-[6.5px] sm:text-[8px] md:text-[9px] uppercase tracking-wider font-semibold text-ivory whitespace-nowrap block">
                                 {selectedFront.detailLabel}
                               </span>
