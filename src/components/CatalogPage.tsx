@@ -745,7 +745,7 @@ export const CatalogPage: React.FC = () => {
                       <MaterialPanel variant={activeVariant} profile={selectedFront.profile} className="w-full h-full rounded-sm transition-all duration-300" />
                     </FrontBacking>
 
-                    {/* Lupa powiększająca osadzona w bezpiecznym obszarze */}
+                   {/* Lupa powiększająca osadzona w bezpiecznym obszarze */}
                     <div className="absolute -top-10 -right-10 sm:-top-12 sm:-right-12 md:-top-14 md:-right-14 w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 lg:w-52 lg:h-52 z-20 pointer-events-none">
                       <div className="w-full h-full rounded-full border-[4px] md:border-[6px] border-line-dark shadow-2xl overflow-hidden bg-surface flex items-center justify-center relative">
                         {selectedFront.detailGraphic ? (
@@ -789,30 +789,7 @@ export const CatalogPage: React.FC = () => {
                         </div>
                       )}
                     </div>
-                        </>
-                      ) : (
-                        <div className="absolute inset-0">
-                          <div
-                            className="absolute left-1/2 top-1/2 w-[170px] sm:w-[200px] md:w-[220px] lg:w-[260px] aspect-[3/4] rounded-sm"
-                            style={{
-                              transformOrigin: `${selectedFront.zoomX ?? 125}% ${selectedFront.zoomY ?? -25}%`,
-                              transform: `translate(${-(selectedFront.zoomX ?? 125)}%, ${-(selectedFront.zoomY ?? -25)}%) scale(${selectedFront.zoomScale ?? 2.8})`
-                            }}
-                          >
-                            <FrontBacking profile={selectedFront.profile}>
-                              <MaterialPanel
-                                variant={activeVariant}
-                                profile={selectedFront.profile}
-                                className="w-full h-full"
-                              />
-                            </FrontBacking>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
+                    
                 {/* SEKCJA Z WARIANTAMI KOLORYSTYCZNYMI */}
                 <div className="relative z-10 mt-8 md:mt-10 flex gap-4 md:gap-5 items-center justify-center w-full">
                   {colorOptions.map((opt) => (
