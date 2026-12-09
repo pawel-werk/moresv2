@@ -3,6 +3,7 @@ import { HomePage } from './components/HomePage'
 import { GalleryPage } from './components/GalleryPage'
 import { CatalogPage } from './components/CatalogPage'
 import { CncPage } from './components/CncPage'
+import { PrivacyPolicyPage } from './components/PrivacyPolicyPage'
 import { TopBar } from './components/TopBar'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
@@ -19,6 +20,8 @@ function App() {
         return <CatalogPage />
       case 'cnc':
         return <CncPage />
+      case 'polityka-prywatnosci':
+        return <PrivacyPolicyPage />
       default:
         return <HomePage />
     }

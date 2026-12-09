@@ -241,7 +241,14 @@ export const Contact: React.FC<ContactProps> = ({ hideFileDownload = false }) =>
                     className="mt-1 w-4 h-4 text-copper bg-surface-2 border-ivory/20 rounded-sm focus:ring-copper focus:ring-offset-surface cursor-pointer outline-none transition-colors" 
                   />
                   <label htmlFor="rodo" className="text-xs text-ivory/60 font-light leading-relaxed cursor-pointer">
-                    Wyrażam zgodę na przetwarzanie danych w celu obsługi zapytania. *
+                    Zapoznałem się z{' '}
+                    <a
+                      href="#/polityka-prywatnosci"
+                      className="text-copper hover:text-gold underline underline-offset-2 transition-colors"
+                    >
+                      Polityką Prywatności
+                    </a>{' '}
+                    i wyrażam zgodę na przetwarzanie danych w celu obsługi zapytania. *
                   </label>
                 </div>
 

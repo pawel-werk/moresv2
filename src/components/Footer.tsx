@@ -64,8 +64,10 @@ export const Footer: React.FC = () => {
           <div>
             &copy; {year} mores. Wszelkie prawa zastrzeżone.
           </div>
-          <div className="flex gap-8 uppercase tracking-widest font-medium text-ivory/30">
-            <span>Polityka Prywatności (W przygotowaniu)</span>
+          <div className="flex gap-8 uppercase tracking-widest font-medium text-ivory/50">
+            <a href="#/polityka-prywatnosci" className="hover:text-copper transition-colors outline-none focus-visible:ring-2 focus-visible:ring-copper rounded-sm">
+              Polityka Prywatności
+            </a>
           </div>
         </div>
       </div>
